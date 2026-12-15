@@ -1,2 +1,2 @@
-# Sharebite-A-web-based-surplus-food-redistribution-platform.-
-ShareBite is a food redistribution platform that connects food donors, including restaurants and canteens, with NGOs to reduce food wastage. It allows donors to share surplus food, NGOs to accept donations, and users to manage pickup scheduling and track donations. Built using Python Flask, SQLite, HTML, CSS and JavaScript.
+#
+ShareBite is a surplus food redistribution platform that connects food donors, such as hotels, restaurants, and canteens, with NGOs to reduce food wastage and support people in need. The platform enables donors to register surplus food donations, allows NGOs to view and accept available donations, and facilitates pickup scheduling and donation tracking. Built using Python Flask, SQLite, HTML, CSS, and JavaScript, ShareBite aims to promote food sustainability through technology.
