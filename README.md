@@ -1,2 +1,4 @@
-#
+#Short GitHub tagline (optional):
+A Flask-based surplus food redistribution platform connecting food donors with NGOs to reduce food waste.
+
 ShareBite is a surplus food redistribution platform that connects food donors, such as hotels, restaurants, and canteens, with NGOs to reduce food wastage and support people in need. The platform enables donors to register surplus food donations, allows NGOs to view and accept available donations, and facilitates pickup scheduling and donation tracking. Built using Python Flask, SQLite, HTML, CSS, and JavaScript, ShareBite aims to promote food sustainability through technology.
