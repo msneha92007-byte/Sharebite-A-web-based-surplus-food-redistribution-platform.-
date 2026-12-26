@@ -1,0 +1,52 @@
+SHAREBITE - UPDATED PROJECT NOTES
+
+Existing technology stack retained:
+- Python / Flask
+- SQLite
+- HTML5, CSS3, and basic JavaScript
+- requirements.txt remains unchanged (Flask only).
+
+New features:
+1. Donor Review and Rating:
+   - After the assigned NGO marks a donation Completed, it is redirected to donor_review.html.
+   - The NGO can submit one 1-to-5-star rating and written review for that donation.
+   - Reviews are stored in DONOR_REVIEWS and duplicate reviews for the same donation/NGO are blocked.
+2. Donor Priority List:
+   - The NGO dashboard displays donors with currently available donations.
+   - Donors are ordered by their actual average review rating, highest first.
+   - Review count and available donation names are displayed.
+   - Donors with no reviews show "Not Rated Yet".
+3. Information pages:
+   - donor_information.html and ngo_information.html now include a Back to Home button.
+
+Database migration:
+- The existing root sharebite.db is the database used by app.py.
+- Existing USERS, FOOD, and PICKUP records are preserved.
+- Added FOOD.donor_id and FOOD.accepted_by_ngo_id.
+- Added PICKUP.ngo_id while retaining the existing GPS columns.
+- Added DONOR_REVIEWS with foreign keys, a 1-to-5 rating constraint, and a unique constraint on (food_id, ngo_id).
+- New food donations are associated with the logged-in donor.
+- New acceptances and pickups are associated with the logged-in NGO.
+- Existing pickup ownership is backfilled only when its saved NGO name matches exactly one registered NGO account.
+- The nested database/sharebite.db copy is synchronized with the root database in this ZIP.
+
+Important limitation for older records:
+The original FOOD table did not store a donor ID, and the original PICKUP table did not store an NGO ID. Those older records are retained, but their missing ownership details cannot be reconstructed reliably. Therefore, older food donations may show "Donor information unavailable" and cannot receive a donor review unless the donor relationship was recorded. New donations use the correct donor/NGO links. An older Accepted donation can still be scheduled; its NGO ID is assigned when the pickup is scheduled.
+
+Run:
+1. Extract the ZIP.
+2. Open the ShareBite_Corrected folder in VS Code (the folder containing app.py).
+3. In the terminal, run: python -m pip install -r requirements.txt
+4. Run: python app.py
+5. Open: http://127.0.0.1:5000/
+
+Validation performed during packaging:
+- Python syntax compilation passed for app.py and database.py.
+- SQLite workflow checks passed for review eligibility, saving reviews, duplicate prevention, average ratings, donor priority sorting, unrated donors, and legacy accepted-donation pickup assignment.
+- Full Flask/browser integration could not be run in the packaging environment because Flask is not installed there. Run the application locally and test the browser workflow.
+
+
+Dashboard ownership correction:
+- Donor Dashboard now queries FOOD by the logged-in donor's user ID, so donors only see their own donations and counts.
+- NGO Dashboard shows all genuinely Available donations for acceptance. Once accepted, Accepted and Pickup Scheduled donations are filtered by accepted_by_ngo_id, so another NGO cannot see or manage another NGO's accepted/pickup work.
+- Older food records with no donor_id remain preserved but are not shown on any donor's personal dashboard because their owner cannot be determined safely.

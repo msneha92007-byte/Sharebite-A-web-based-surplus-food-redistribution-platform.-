@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Dashboard | ShareBite</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="{{ url_for('index') }}">Share<span>Bite</span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('ngo_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main class="dashboard">
+  <div class="dashboard-header">
+    <div><span class="eyebrow">NGO SPACE</span><h1>Welcome, {{ session.get('name', 'NGO') }}</h1>
+    <p>Browse donations, accept food and manage pickups.</p></div>
+  </div>
+
+  <section>
+    <h2 class="section-heading">Top Rated Donors / Donor Priority List</h2>
+    <p class="muted">Donors are ordered using actual reviews submitted by NGOs. Donors without reviews are shown as Not Rated Yet.</p>
+    <div class="food-grid">
+      {% for donor in donor_priority_list %}
+      <article class="food-card">
+        <div class="food-card-header"><h3>{{ donor["donor_name"] }}</h3>
+          {% if donor["average_rating"] is not none %}
+            <span class="status available">★ {{ "%.1f"|format(donor["average_rating"]) }}/5</span>
+          {% else %}
+            <span class="status">Not Rated Yet</span>
+          {% endif %}
+        </div>
+        <p><strong>Total Reviews:</strong> {{ donor["review_count"] }}</p>
+        <p><strong>Available Donations:</strong> {{ donor["available_donations"] }}</p>
+        <p><strong>Number of Available Donations:</strong> {{ donor["donation_count"] }}</p>
+      </article>
+      {% else %}
+      <p class="empty-state">No donor-linked available donations are currently in the priority list.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading">Available Food Donations</h2>
+    <div class="food-grid">
+      {% for food in food_items %}
+      <article class="food-card">
+        <div class="food-card-header"><h3>{{ food["food_name"] }}</h3><span class="status available">{{ food["status"] }}</span></div>
+        <p><strong>Donor:</strong> {{ food["donor_name"] or 'Donor information unavailable' }}</p>
+        <p><strong>Donor Rating:</strong>
+          {% if food["average_rating"] is not none %}★ {{ "%.1f"|format(food["average_rating"]) }}/5 ({{ food["review_count"] }} reviews)
+          {% else %}Not Rated Yet{% endif %}
+        </p>
+        <p><strong>Quantity:</strong> {{ food["quantity"] }}</p>
+        <p><strong>Location:</strong> {{ food["location"] }}</p>
+        <p><strong>Prepared:</strong> {{ food["prepared_time"] or 'Not specified' }}</p>
+        <p><strong>Best Before:</strong> {{ food["best_before"] or 'Not specified' }}</p>
+        {% if food["description"] %}<p>{{ food["description"] }}</p>{% endif %}
+        <form action="{{ url_for('accept_food_route', food_id=food['id']) }}" method="POST">
+          <button class="btn primary-btn full-width" type="submit">Accept Donation</button>
+        </form>
+      </article>
+      {% else %}
+      <p class="empty-state">There are currently no available food donations.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="accepted-section">
+    <h2 class="section-heading">Accepted Donations — Schedule Pickup</h2>
+    <div class="food-grid">
+      {% for food in accepted_food_items %}
+      <article class="food-card">
+        <div class="food-card-header"><h3>{{ food["food_name"] }}</h3><span class="status accepted">Accepted</span></div>
+        <p><strong>Quantity:</strong> {{ food["quantity"] }}</p>
+        <p><strong>Location:</strong> {{ food["location"] }}</p>
+        <a class="btn primary-btn full-width" href="{{ url_for('pickup', food_id=food['id']) }}">Schedule Pickup</a>
+      </article>
+      {% else %}
+      <p class="empty-state">No accepted donations are waiting for pickup scheduling.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="accepted-section">
+    <h2 class="section-heading">Scheduled Pickups</h2>
+    <div class="food-grid">
+      {% for food in scheduled_food_items %}
+      <article class="food-card">
+        <div class="food-card-header"><h3>{{ food["food_name"] }}</h3><span class="status pickup-scheduled">Pickup Scheduled</span></div>
+        <p><strong>Quantity:</strong> {{ food["quantity"] }}</p>
+        <p><strong>Location:</strong> {{ food["location"] }}</p>
+        <a class="btn secondary-btn full-width" href="{{ url_for('tracking', food_id=food['id']) }}">View Tracking</a>
+      </article>
+      {% else %}
+      <p class="empty-state">No pickups have been scheduled yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<footer><p>© 2026 ShareBite</p></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+ShareBite homepage background image update
+
+Added: static/images/sharebite-hero.png
+Updated: static/css/style.css (.hero background image and responsive overlay)
+
+No Flask routes, database code, templates, or existing dashboard functionality were changed for this visual update.
+The homepage image is served locally by Flask through the static folder, so no internet connection is required to display it.

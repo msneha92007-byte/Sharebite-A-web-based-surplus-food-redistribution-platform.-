@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Donor | ShareBite</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="{{ url_for('index') }}">Share<span>Bite</span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('ngo_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<main class="form-section">
+  <div class="form-container">
+    <span class="eyebrow">DONATION COMPLETED</span>
+    <h1>Donor Review and Rating</h1>
+    <p class="form-description">Share your experience to help other NGOs make informed decisions.</p>
+    <div class="food-summary">
+      <h3>Donation Details</h3>
+      <p><strong>Food:</strong> {{ food["food_name"] }}</p>
+      <p><strong>Donor:</strong> {{ food["donor_name"] or 'Donor' }}</p>
+      <p><strong>Quantity:</strong> {{ food["quantity"] }}</p>
+    </div>
+    <form method="POST" action="{{ url_for('donor_review', food_id=food['id']) }}">
+      <div class="form-group">
+        <label for="rating">Rate the donor (1 to 5 stars)</label>
+        <select id="rating" name="rating" required>
+          <option value="">Select a star rating</option>
+          <option value="5">★★★★★ - 5 Stars</option>
+          <option value="4">★★★★ - 4 Stars</option>
+          <option value="3">★★★ - 3 Stars</option>
+          <option value="2">★★ - 2 Stars</option>
+          <option value="1">★ - 1 Star</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="review_text">Your Review</label>
+        <textarea id="review_text" name="review_text" rows="5" maxlength="1000" required placeholder="Write about your food donation experience..."></textarea>
+      </div>
+      <button type="submit" class="btn primary-btn full-width">Submit Review</button>
+    </form>
+    <p class="form-footer"><a href="{{ url_for('ngo_dashboard') }}">Back to NGO Dashboard</a></p>
+  </div>
+</main>
+<footer><p>© 2026 ShareBite</p></footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

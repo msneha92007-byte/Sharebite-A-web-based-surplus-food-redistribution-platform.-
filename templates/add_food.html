@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Add Food | ShareBite</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<nav class="navbar"><a class="logo" href="{{ url_for('index') }}">Share<span>Bite</span></a><div class="nav-links"><a href="{{ url_for('donor_dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Logout</a></div></nav>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<section class="form-section"><div class="form-container wide-form"><h1>Add Surplus Food</h1><p class="form-description">Enter the details of the food available for donation.</p>
+<form action="{{ url_for('add_food_route') }}" method="POST" onsubmit="return validateForm(this)">
+<div class="form-group"><label for="food_name">Food Name</label><input id="food_name" name="food_name" type="text" placeholder="Example: Rice" required></div>
+<div class="form-row"><div class="form-group"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="text" placeholder="Example: 10 kg" required></div><div class="form-group"><label for="location">Pickup Address / Location</label><input id="location" name="location" type="text" placeholder="Enter pickup location" required></div></div>
+<div class="form-row"><div class="form-group"><label for="prepared_time">Prepared Time</label><input id="prepared_time" name="prepared_time" type="time"></div><div class="form-group"><label for="best_before">Best Before</label><input id="best_before" name="best_before" type="time"></div></div>
+<div class="form-group"><label for="description">Description</label><textarea id="description" name="description" rows="4" placeholder="Additional information (optional)"></textarea></div>
+<button class="btn primary-btn full-width" type="submit">Add Food Donation</button></form><p class="form-footer"><a href="{{ url_for('donor_dashboard') }}">← Back to Dashboard</a></p></div></section>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>
